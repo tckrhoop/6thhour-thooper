@@ -106,7 +106,7 @@ else :
 # 4. The second in initiative rolls to attack (and rolls damage) afterwards.
 
 # 5. Repeat steps 2-5 until one of the characters is dead.
-while partyDict["Laezel"]["HP"] >0 and enemyDict["Mindflayer"]["HP"]>0:
+while partyDict["Laezel"]["HP"] >=1 and enemyDict["Mindflayer"]["HP"]>=1:
     if P1first==True:
         print("Laezel goes first")
         P1attack=random.randint(1,20)
@@ -121,11 +121,11 @@ while partyDict["Laezel"]["HP"] >0 and enemyDict["Mindflayer"]["HP"]>0:
             print(f"Laezel hits Mindflayer for{(partyDict["Laezel"]["Damage"])}")
         else:
             print("Laezel missed")
-            P2attack=random.randint(1,20)
-            print(P2attack)
+        P2attack=random.randint(1,20)
+        print(P2attack)
         if P2attack==20:
             partyDict["Laezel"]["HP"]-= (enemyDict["Mindflayer"]["Damage"]*2)
-            print(f"Mindflayer hits Laezel for{(partyDict["Mindflayer"]["Damage"] * 2)}")
+            print(f"Mindflayer hits Laezel for{(enemyDict["Mindflayer"]["Damage"] * 2)}")
         elif P2attack==1:
             print("natural 1, Mindflayer missed")
         elif P2attack+enemyDict["Mindflayer"]["AtkMod"]>= partyDict["Laezel"]["AC"]:
@@ -139,10 +139,27 @@ while partyDict["Laezel"]["HP"] >0 and enemyDict["Mindflayer"]["HP"]>0:
         print(P2attack)
         if P2attack==20:
             partyDict["Laezel"]["HP"] -= (enemyDict["Mindflayer"]["Damage"] * 2)
-            print(f"Mindflayer hits Laezel for{(partyDict["Mindflayer"]["Damage"] * 2)}")
+            print(f"Mindflayer hits Laezel for{(enemyDict["Mindflayer"]["Damage"] * 2)}")
         elif P2attack==1:
             print("natural 1, Mindflayer missed")
         elif P2attack+enemyDict["Mindflayer"]["AtkMod"]>= partyDict["Laezel"]["AC"]:
             partyDict["Laezel"]["HP"] -= (enemyDict["Mindflayer"]["Damage"])
             print(f"Mindflayer hits Laezel for{(enemyDict["Mindflayer"]["Damage"])}")
+        else:
+            print("Mindflayer missed")
+        P1attack=random.randint(1,20)
+        print(P1attack)
+        if P1attack==20:
+            enemyDict["Mindflayer"]["HP"]-= (partyDict["Laezel"]["Damage"]*2)
+            print(f"Laezel hits Mindflayer for{(partyDict["Laezel"]["Damage"] * 2)}")
+        elif P1attack==1:
+            print("natural 1, Laezel missed")
+        elif P1attack+partyDict["Laezel"]["AtkMod"]>= enemyDict["Mindflayer"]["AC"]:
+            enemyDict["Mindflayer"]["HP"] -= (partyDict["Laezel"]["Damage"])
+            print(f"Laezel hits Mindflayer for{(partyDict["Laezel"]["Damage"])}")
+        else:
+            print("Mindflayer missed")
+a=print("Enemy HP",enemyDict["Mindflayer"]["HP"])
+b=print("Hero HP",partyDict["Laezel"]["HP"])
+
 
